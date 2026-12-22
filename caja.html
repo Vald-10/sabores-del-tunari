@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabores del Tunari | Caja</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <div class="franja"></div>
+    <header class="barra">
+        <span class="marca">Sabores del Tunari · Caja</span>
+        <nav>
+            <button class="btn btn-c pestana activa" onclick="verPanel('#panelPedidos', this)">Pedidos <span class="badge text-bg-warning" id="pendientes">0</span></button>
+            <button class="btn btn-c pestana" onclick="verPanel('#panelReservas', this)">Reservas</button>
+        </nav>
+        <button class="btn btn-c btn-blanco btn-sm" onclick="salir()">Salir</button>
+    </header>
+
+    <main class="container-fluid p-4">
+
+        <section class="panel" id="panelPedidos">
+            <h1 class="h2">Pedidos de hoy</h1>
+            <div class="form-check form-switch mb-3">
+                <input type="checkbox" class="form-check-input" id="verTodos" onchange="mostrarPedidos()">
+                <label class="form-check-label" for="verTodos">Ver también los terminados</label>
+            </div>
+            <div class="row g-4" id="listaPedidos"></div>
+        </section>
+
+        <section class="panel" id="panelReservas" style="display: none">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h2 class="titulo-seccion fondo-carta">Nueva reserva</h2>
+                    <form id="formReserva" class="tarjeta-c p-3" onsubmit="registrarReserva(); return false">
+                        <label for="cliente" class="form-label">Nombre del cliente</label>
+                        <input type="text" id="cliente" class="form-control" maxlength="40" oninput="soloLetras(this)">
+                        <small class="aviso"></small>
+                        <label for="celular" class="form-label">Celular</label>
+                        <input type="text" id="celular" class="form-control" maxlength="8" oninput="soloNumeros(this)">
+                        <small class="aviso"></small>
+                        <label for="fecha" class="form-label">Fecha</label>
+                        <input type="date" id="fecha" class="form-control" oninput="quitarAviso(this)">
+                        <small class="aviso"></small>
+                        <label for="hora" class="form-label">Hora</label>
+                        <input type="time" id="hora" class="form-control" oninput="quitarAviso(this)">
+                        <small class="aviso"></small>
+                        <label for="mesa" class="form-label">Mesa</label>
+                        <select id="mesa" class="form-select" onchange="quitarAviso(this)">
+                            <option value="">Elige</option>
+                        </select>
+                        <small class="aviso"></small>
+                        <label for="personas" class="form-label">Personas</label>
+                        <input type="text" id="personas" class="form-control" maxlength="2" oninput="soloNumeros(this)">
+                        <small class="aviso"></small>
+                        <button class="btn btn-c fondo-carta mt-3">Registrar reserva</button>
+                        <div class="alert alert-success mt-3" id="mensajeReserva" style="display: none">Reserva registrada.</div>
+                    </form>
+                </div>
+
+                <div class="col-lg-8">
+                    <h2 class="titulo-seccion fondo-bebidas">Próximas reservas</h2>
+                    <div class="tarjeta-c p-2 table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr><th>Fecha</th><th>Hora</th><th>Mesa</th><th>Cliente</th><th>Celular</th><th>Personas</th><th>Estado</th><th></th></tr>
+                            </thead>
+                            <tbody id="tablaReservas"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="modalCobro" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content p-4" onsubmit="registrarPago(); return false">
+                <h3>Cobrar pedido N° <span id="cobroNumero"></span></h3>
+                <p class="fs-4">Total: <strong id="cobroTotal"></strong></p>
+
+                <div class="d-flex gap-2 mb-3">
+                    <input type="radio" class="btn-check" name="pago" id="pagoEfectivo" value="Efectivo" checked onclick="$('#grupoEfectivo').show()">
+                    <label class="btn btn-c btn-blanco flex-fill" for="pagoEfectivo">Efectivo</label>
+                    <input type="radio" class="btn-check" name="pago" id="pagoQR" value="QR" onclick="$('#grupoEfectivo').hide()">
+                    <label class="btn btn-c btn-blanco flex-fill" for="pagoQR">QR</label>
+                </div>
+
+                <div id="grupoEfectivo">
+                    <label for="monto" class="form-label">Monto que entrega el cliente (Bs)</label>
+                    <input type="text" id="monto" class="form-control form-control-lg" maxlength="8" oninput="soloPrecio(this); calcularCambio()">
+                    <small class="aviso"></small>
+                    <p class="fs-5 mt-2">Cambio: <strong id="cambio"></strong></p>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="button" class="btn btn-c btn-blanco" data-bs-dismiss="modal">Volver</button>
+                    <button class="btn btn-c fondo-sopas">Registrar pago</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/caja.js"></script>
+</body>
+</html>

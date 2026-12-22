@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabores del Tunari | Administración</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <div class="franja"></div>
+    <header class="barra">
+        <span class="marca">Sabores del Tunari · Administración</span>
+        <nav>
+            <button class="btn btn-c pestana activa" onclick="verPanel('#panelReportes', this)">Reportes</button>
+            <button class="btn btn-c pestana" onclick="verPanel('#panelPlatos', this)">Platos</button>
+            <button class="btn btn-c pestana" onclick="verPanel('#panelMenu', this)">Menú del día</button>
+        </nav>
+        <button class="btn btn-c btn-blanco btn-sm" onclick="salir()">Salir</button>
+    </header>
+
+    <main class="container py-4">
+
+        <section class="panel" id="panelReportes">
+            <h1 class="h2">Reporte del día</h1>
+            <input type="date" id="fechaReporte" class="form-control buscador mb-4" onchange="mostrarReporte()">
+
+            <div class="row g-4 mb-4">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="tarjeta-c p-3 h-100">
+                        <p class="mb-1">Pedidos</p>
+                        <p class="dato-numero" id="repPedidos"></p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="tarjeta-c p-3 h-100">
+                        <p class="mb-1">Ventas cobradas</p>
+                        <p class="dato-numero" id="repVentas"></p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="tarjeta-c p-3 h-100 fondo-ganancia">
+                        <p class="mb-1">Ganancia (ventas − costos)</p>
+                        <p class="dato-numero" id="repGanancia"></p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="tarjeta-c p-3 h-100">
+                        <p class="mb-1">Falta cobrar</p>
+                        <p class="dato-numero" id="repPorCobrar"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <h2 class="titulo-seccion fondo-carta">Platos vendidos</h2>
+                    <div class="tarjeta-c p-3 table-responsive">
+                        <p>El más vendido: <strong id="masVendido"></strong></p>
+                        <table class="table">
+                            <thead>
+                                <tr><th>Plato</th><th>Cantidad</th><th>Ventas</th><th>Ganancia</th></tr>
+                            </thead>
+                            <tbody id="tablaVendidos"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h2 class="titulo-seccion fondo-bebidas">Resumen</h2>
+                    <div class="tarjeta-c p-3">
+                        <p>Comer aquí: <strong id="repAqui"></strong></p>
+                        <p>Para llevar: <strong id="repLlevar"></strong></p>
+                        <p>Cancelados: <strong id="repCancelados"></strong></p>
+                        <p class="mb-0">Costos: <strong id="repCostos"></strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="panelPlatos" style="display: none">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h2 class="titulo-seccion fondo-dia" id="tituloPlato">Nuevo plato</h2>
+                    <form id="formPlato" class="tarjeta-c p-3" onsubmit="guardarPlato(); return false">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" id="nombre" class="form-control" maxlength="40" oninput="soloLetras(this)">
+                        <small class="aviso"></small>
+                        <label for="seccion" class="form-label">Sección</label>
+                        <select id="seccion" class="form-select" onchange="quitarAviso(this)">
+                            <option value="">Elige</option>
+                        </select>
+                        <small class="aviso"></small>
+                        <label for="precio" class="form-label">Precio (Bs)</label>
+                        <input type="text" id="precio" class="form-control" maxlength="7" oninput="soloPrecio(this)">
+                        <small class="aviso"></small>
+                        <label for="costo" class="form-label">Costo (Bs)</label>
+                        <input type="text" id="costo" class="form-control" maxlength="7" oninput="soloPrecio(this)">
+                        <small class="aviso"></small>
+                        <label for="descripcion" class="form-label">Descripción</label>
+                        <input type="text" id="descripcion" class="form-control" maxlength="120" oninput="soloTexto(this)">
+                        <small class="aviso"></small>
+                        <label for="ingredientes" class="form-label">Ingredientes</label>
+                        <input type="text" id="ingredientes" class="form-control" maxlength="120" oninput="soloTexto(this)">
+                        <small class="aviso"></small>
+                        <label for="imagen" class="form-label">Foto (archivo de la carpeta img)</label>
+                        <input type="text" id="imagen" class="form-control" maxlength="40" oninput="sinEspacios(this)" placeholder="silpancho.jpg">
+                        <small class="aviso"></small>
+                        <button class="btn btn-c fondo-dia mt-3">Guardar</button>
+                        <button type="button" class="btn btn-c btn-blanco mt-3" onclick="nuevoPlato()">Limpiar</button>
+                    </form>
+                    <div class="alert alert-success mt-3" id="mensajePlato" style="display: none">Plato guardado.</div>
+                </div>
+
+                <div class="col-lg-8">
+                    <h2 class="titulo-seccion fondo-carta">La carta</h2>
+                    <div class="tarjeta-c p-2 table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr><th>Foto</th><th>Plato</th><th>Precio</th><th>Costo</th><th>Disponible</th><th></th></tr>
+                            </thead>
+                            <tbody id="tablaPlatos"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="panelMenu" style="display: none">
+            <h2 class="titulo-seccion fondo-dia">Almuerzo de hoy</h2>
+            <form class="tarjeta-c p-3 formulario" onsubmit="guardarMenu(); return false">
+                <label for="sopa" class="form-label">Sopa</label>
+                <input type="text" id="sopa" class="form-control" maxlength="50" oninput="soloTexto(this)">
+                <small class="aviso"></small>
+                <label for="segundo" class="form-label">Segundo</label>
+                <input type="text" id="segundo" class="form-control" maxlength="50" oninput="soloTexto(this)">
+                <small class="aviso"></small>
+                <label for="refresco" class="form-label">Refresco</label>
+                <input type="text" id="refresco" class="form-control" maxlength="50" oninput="soloTexto(this)">
+                <small class="aviso"></small>
+                <label for="menuPrecio" class="form-label">Precio (Bs)</label>
+                <input type="text" id="menuPrecio" class="form-control" maxlength="7" oninput="soloPrecio(this)">
+                <small class="aviso"></small>
+                <label for="menuCosto" class="form-label">Costo (Bs)</label>
+                <input type="text" id="menuCosto" class="form-control" maxlength="7" oninput="soloPrecio(this)">
+                <small class="aviso"></small>
+                <button class="btn btn-c fondo-dia mt-3">Publicar menú</button>
+                <div class="alert alert-success mt-3" id="mensajeMenu" style="display: none">Menú publicado. El kiosco ya lo muestra.</div>
+            </form>
+        </section>
+
+        <button class="btn btn-link enlace mt-5" onclick="restablecer()">Restablecer datos de prueba</button>
+    </main>
+
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

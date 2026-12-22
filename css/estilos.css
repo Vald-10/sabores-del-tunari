@@ -1,0 +1,173 @@
+:root {
+    --tinta: #1E1A2E;
+    --magenta: #B5174F;
+    --naranja: #C25510;
+    --verde: #24704A;
+    --morado: #5B3A8C;
+    --amarillo: #F2B705;
+}
+
+body {
+    background-color: #FFFCF5;
+    color: var(--tinta);
+    font-family: "Inter", sans-serif;
+}
+
+h1, h2, h3, h4, .h2, .h3, .marca, .precio, .total, .dato-numero, .numero-pedido {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+}
+
+.texto-suave { color: #575066; }
+.enlace { color: var(--magenta); font-weight: 600; }
+.buscador { max-width: 420px; }
+.formulario { max-width: 560px; }
+
+.franja {
+    height: 12px;
+    background: repeating-linear-gradient(90deg,
+        var(--magenta) 0 56px,
+        var(--naranja) 56px 112px,
+        var(--amarillo) 112px 168px,
+        var(--verde) 168px 224px,
+        var(--morado) 224px 280px);
+}
+
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background-color: white;
+    border-bottom: 2px solid var(--tinta);
+}
+
+.marca { font-size: 1.7rem; margin: 0; }
+
+.fondo-dia { background-color: var(--magenta) !important; }
+.fondo-carta { background-color: var(--naranja) !important; }
+.fondo-sopas { background-color: var(--verde) !important; }
+.fondo-bebidas { background-color: var(--morado) !important; }
+.fondo-tinta { background-color: var(--tinta) !important; }
+.fondo-ganancia { background-color: #D3ECDD !important; }
+
+.btn-c, .btn-c:hover {
+    color: white;
+    font-weight: 700;
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 var(--tinta);
+    margin: 3px;
+}
+
+.btn-c.btn-blanco, .pestana, .pestana:hover {
+    background-color: white;
+    color: var(--tinta);
+}
+
+.btn-c:disabled {
+    background-color: #EFEDF2 !important;
+    color: #4E4860;
+    box-shadow: none;
+}
+
+.btn-grande { font-size: 1.15rem; padding: 12px 22px; }
+
+.pestana.activa, .btn-check:checked + .btn-c.btn-blanco {
+    background-color: var(--tinta);
+    color: white;
+}
+
+.tab-seccion { box-shadow: none; }
+.tab-seccion.activa { box-shadow: 4px 4px 0 var(--amarillo); }
+
+.tarjeta-c, .modal-content {
+    background-color: white;
+    border: 2px solid var(--tinta);
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 var(--tinta);
+}
+
+.titulo-seccion {
+    display: table;
+    color: white;
+    font-size: 1.8rem;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    padding: 4px 16px;
+    margin-bottom: 18px;
+}
+
+.plato {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+}
+
+.plato img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.plato h4 { margin-top: 10px; }
+
+.plato-datos { display: flex; flex-direction: column; align-items: flex-start; flex-grow: 1; padding: 0 4px; }
+.plato-datos .enlace { padding: 0; margin-bottom: 8px; }
+
+.plato-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.precio { font-size: 1.35rem; }
+.total { font-size: 1.6rem; }
+
+.plato-dia { flex-direction: row; flex-wrap: wrap; gap: 20px; background-color: #FFE8B0; }
+.plato-dia img { width: 340px; max-width: 100%; }
+.plato-dia .plato-datos { flex: 1 1 260px; }
+.plato-dia h4 { font-size: 2.2rem; }
+
+.carrito { position: sticky; top: 16px; }
+.foto-detalle { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+.numero-pedido { font-size: 5rem; line-height: 1; }
+
+.form-label { font-weight: 600; margin: 10px 0 4px; }
+
+.form-control, .form-select {
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+}
+
+.campo-error { border-color: var(--magenta); background-color: #FBD9E4; }
+.aviso { display: block; color: var(--magenta); font-weight: 600; }
+
+.caja-login { max-width: 420px; margin: 56px auto; padding: 24px; }
+
+.estado {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border: 2px solid var(--tinta);
+    border-radius: 8px;
+}
+
+.estado-0 { background-color: #FFE8B0; }
+.estado-1 { background-color: #FFE1CC; }
+.estado-2 { background-color: #D3ECDD; }
+.estado-3 { background-color: #E5DCF2; }
+.estado-4 { background-color: #EFEDF2; text-decoration: line-through; }
+.estado-pagado { background-color: var(--verde); color: white; }
+.estado-por-cobrar { color: var(--magenta); border-color: var(--magenta); }
+
+.dato-numero { font-size: 2rem; margin: 0; }
+.mini-foto { width: 64px; height: 48px; object-fit: cover; border-radius: 10px; }
