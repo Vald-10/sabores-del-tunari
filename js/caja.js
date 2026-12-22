@@ -98,6 +98,9 @@ function abrirCobro(numero) {
     $("#cambio").text(bs(0));
     $("#monto").val("");
     quitarAviso("#monto");
+
+    $("#pagoEfectivo").prop("checked", true);
+    $("#grupoEfectivo").show();
     $("#modalCobro").modal("show");
 }
 

@@ -128,8 +128,8 @@ function precioMalo(cajaPrecio, cajaCosto) {
         mostrarAviso(cajaPrecio, "Escribe un precio mayor a 0.");
         return true;
     }
-    if (isNaN(costo) || costo >= precio) {
-        mostrarAviso(cajaCosto, "El costo debe ser menor que el precio.");
+    if (isNaN(costo) || costo <= 0 || costo >= precio) {
+        mostrarAviso(cajaCosto, "El costo debe ser mayor a 0 y menor que el precio.");
         return true;
     }
     return false;
@@ -164,6 +164,7 @@ function guardarPlato() {
 
     guardar("platos", platos);
     mostrarPlatos();
+    cargarMenu();
     nuevoPlato();
     $("#mensajePlato").show();
 }

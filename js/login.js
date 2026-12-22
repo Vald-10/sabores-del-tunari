@@ -3,7 +3,7 @@ function entrar() {
         return;
     }
 
-    let usuario = $("#usuario").val();
+    let usuario = $("#usuario").val().toLowerCase();
     let clave = $("#clave").val();
 
     for (let i = 0; i < usuarios.length; i++) {
